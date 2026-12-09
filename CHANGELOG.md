@@ -14,7 +14,7 @@ First open-source release.
 - `match2b` CLI: `reconcile`, `inspect`, `demo`, with exit code 2 when credit is at risk
 - Self-hosted server with no dependencies: reconcile API, GSP adapter interface (sandbox and HTTP), WhatsApp Cloud API sending, signed delivery webhooks, reminder log, API key, Docker image
 - Web app: dashboard sorted by credit at risk, filters and search, confirm/reject with undo, bulk confirm, reminder queue, Excel/CSV/JSON upload, CSV download, settings, browser-only storage, server mode
-- 49 tests, CI on Node 20/22/24, GitHub Pages deployment of the demo
+- 49 tests, CI on Node 22/24/26, GitHub Pages deployment of the demo
 
 ### Fixed
 - IGST columns were ignored when reading the portal's GSTR-2B Excel, because "Integrated" contains the letters "rate" and was filtered out as a tax-rate column

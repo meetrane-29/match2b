@@ -5,7 +5,7 @@
   "type": "module",
   "bin": { "match2b": "./bin/match2b.js" },
   "files": ["bin"],
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22" },
   "dependencies": { "@match2b/core": "0.2.0" },
   "scripts": { "test": "node --test \"test/*.test.js\"" },
   "keywords": ["gst", "gstr-2b", "reconciliation", "cli", "india", "itc"],

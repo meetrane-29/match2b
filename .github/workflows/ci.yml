@@ -7,10 +7,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
-      matrix: { node: [20, 22, 24] }
+      matrix: { node: [22, 24, 26] }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: "${{ matrix.node }}" }
       - run: npm install --no-audit --no-fund
       - run: npm test
@@ -19,7 +19,7 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -t match2b .
       - run: |
           docker run -d --name m2b -p 8080:8080 match2b

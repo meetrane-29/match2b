@@ -9,7 +9,7 @@ The server is one Node process with no dependencies. It serves the web app and a
 cp .env.example .env    # edit it
 docker compose up -d    # http://localhost:8080
 
-# or Node 20+
+# or Node 22+
 npm install
 npm start               # http://127.0.0.1:8080
 ```

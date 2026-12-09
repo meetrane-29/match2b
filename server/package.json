@@ -5,7 +5,7 @@
   "description": "Self-hosted Match2B server: web app, GSP pull of GSTR-2B, WhatsApp Business reminders. Zero dependencies.",
   "type": "module",
   "main": "./src/server.js",
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22" },
   "dependencies": { "@match2b/core": "0.2.0" },
   "scripts": { "start": "node src/server.js", "test": "node --test \"test/*.test.js\"" },
   "author": "Meet Rane (https://github.com/meetrane-29)",

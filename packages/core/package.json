@@ -10,7 +10,7 @@
   },
   "files": ["src"],
   "sideEffects": false,
-  "engines": { "node": ">=18" },
+  "engines": { "node": ">=22" },
   "scripts": { "test": "node --test \"test/*.test.js\"" },
   "keywords": ["gst", "gstr-2b", "reconciliation", "india", "itc", "input-tax-credit", "chartered-accountant", "gstin", "invoice-matching"],
   "author": "Meet Rane (https://github.com/meetrane-29)",

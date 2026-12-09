@@ -5,7 +5,7 @@
   "description": "Open-source GSTR-2B reconciliation for Indian CA firms: fuzzy invoice matching, credit-at-risk dashboard and WhatsApp supplier reminders.",
   "type": "module",
   "workspaces": ["packages/*", "server"],
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test \"packages/**/test/*.test.js\" \"server/test/*.test.js\"",
     "start": "node server/src/server.js",

@@ -47,7 +47,7 @@ Meanwhile the invoices that **really are missing** from 2B sit in the same red p
 - **Reads the files you already have.** The GSTR-2B Excel or JSON straight from the portal, Tally-style purchase registers, any CSV with a GSTIN, invoice number and tax column.
 - **Pull 2B directly from GSTN** through a GSP with the client's OTP (self-hosted server).
 - **Private by design.** In the browser, files are read on your machine and never uploaded. The server is yours to run. No telemetry, no accounts.
-- **Zero runtime dependencies,** 49 tests, typed API, runs on Node 20+ and every modern browser.
+- **Zero runtime dependencies,** 49 tests, typed API, runs on Node 22+ and every modern browser.
 
 ## Screenshots
 

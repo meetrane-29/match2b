@@ -17,7 +17,7 @@ Thanks for helping. Match2B gets better with every invoice pattern, file format 
 
 ## Development
 
-Node 20 or newer. No other tools needed.
+Node 22 or newer. No other tools needed.
 
 ```bash
 git clone https://github.com/meetrane-29/match2b.git && cd match2b
@@ -35,7 +35,7 @@ The web app has no build step: edit `web/app.js` or `web/styles.css` and reload.
 2. Keep pull requests focused: one change, with its tests.
 3. Matching changes **must** come with test cases in `packages/core/test/`, including at least one case that should *not* match.
 4. Keep `packages/core` free of dependencies and of Node-only APIs: it has to run in browsers too.
-5. Run `npm test` before pushing. CI runs it on Node 20, 22 and 24.
+5. Run `npm test` before pushing. CI runs it on Node 22, 24 and 26.
 6. Write commit messages in the imperative: "Read Busy purchase register exports".
 
 ## Code style

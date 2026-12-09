@@ -58,4 +58,4 @@ On load, the web app calls `api/health`. If a Match2B server answers, it turns o
 - `packages/cli/test`: the CLI end to end on the example files
 - `server/test`: every route, API key, sandbox GSP, WhatsApp payload, webhook signature and status updates, static files and path traversal
 
-CI runs the suite on Node 20, 22 and 24, builds the static site and boots the Docker image.
+CI runs the suite on Node 22, 24 and 26, builds the static site and boots the Docker image.
