@@ -12,6 +12,8 @@ const ST = ['all', 'not_in_2b', 'check', 'mismatch', 'not_in_books', 'matched'];
 const LBL = { all: 'All', ...M.STATUS_LABEL };
 const ORDER = { not_in_2b: 0, check: 1, mismatch: 2, not_in_books: 3, matched: 4 };
 const KEY = 'match2b:v2';
+// Embedded previews (iframes) usually block downloads; offer Copy instead there.
+const CAN_DOWNLOAD = (() => { try { return window.top === window; } catch { return false; } })();
 
 /* ---------- state ---------- */
 const S = {
@@ -120,7 +122,7 @@ function rClient() {
    <div class="ch"><div><h2>${esc(c.name)}</h2><p class="mut">${esc(c.gstin || 'GSTIN not given')}${gv && !gv.valid ? ' <span class="warn">(GSTIN check digit does not match)</span>' : ''} · ${esc(c.period)} · ${c.books.length} invoices in books, ${c.gstr2b.length} in GSTR-2B${c.src ? '<br>' + esc(c.src) : ''}</p></div>
    <div class="big"><div class="num r">${inr0(s.atRisk)}</div><div class="lab">credit at risk${s.check ? ` · ${M.formatINR(s.underReview, 0)} under review` : ''}</div></div></div>`;
   $('#chips').innerHTML = ST.map((k) => `<button class="chip${S.filter === k ? ' on' : ''}" data-act="filter" data-id="${k}">${k === 'all' ? '' : `<i class="dot ${k}"></i>`}${LBL[k]} <b>${k === 'all' ? s.total : s[k]}</b></button>`).join('');
-  $('#cacts').innerHTML = `<button class="b" data-act="download">Download CSV report</button><button class="b" data-act="csv">Copy CSV</button>
+  $('#cacts').innerHTML = `${CAN_DOWNLOAD ? '<button class="b" data-act="download">Download CSV report</button>' : ''}<button class="b" data-act="csv">Copy CSV</button>
    <button class="b" data-act="tab" data-id="rem">Reminder queue</button><button class="b" data-act="gsp">Pull 2B from GSTN</button>
    ${nNum ? `<button class="b" data-act="confirmall">Confirm all ${nNum} same-number matches</button>` : ''}
    ${c.sample ? '' : '<button class="b danger" data-act="del">Delete client</button>'}`;
