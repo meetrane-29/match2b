@@ -1,5 +1,5 @@
 # Match2B self-hosted server. Zero runtime dependencies.
-FROM node:22-alpine
+FROM node:26-alpine
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=8080 DATA_DIR=/data
 COPY package.json ./
