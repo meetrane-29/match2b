@@ -1,0 +1,21 @@
+name: File format not recognised
+description: Your purchase register or 2B export isn't read correctly.
+labels: [file-format]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks! Only share **column names** and **made-up sample rows**. Never upload real client files."
+  - type: input
+    id: software
+    attributes: { label: Which software exported it?, placeholder: "Tally Prime 5, Busy, Zoho Books, Marg, GST portal…" }
+    validations: { required: true }
+  - type: textarea
+    id: headers
+    attributes: { label: Header rows, description: Copy the header row(s) exactly as they appear., render: text }
+    validations: { required: true }
+  - type: textarea
+    id: sample
+    attributes: { label: Two made-up data rows, render: text }
+  - type: textarea
+    id: error
+    attributes: { label: What Match2B said, render: text }

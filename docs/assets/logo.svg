@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-label="Match2B">
+  <rect width="640" height="160" fill="#111"/>
+  <rect width="640" height="14" fill="#e4002b"/>
+  <text x="40" y="118" font-family="Archivo, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="88" letter-spacing="-2" fill="#fff">Match<tspan fill="#e4002b">2</tspan>B</text>
+  <text x="600" y="118" text-anchor="end" font-family="Archivo, Arial, sans-serif" font-weight="600" font-size="20" fill="#9b9b9b">GSTR-2B · ITC</text>
+</svg>

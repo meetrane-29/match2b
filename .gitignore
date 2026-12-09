@@ -1,0 +1,8 @@
+node_modules/
+_site/
+data/
+.env
+*.log
+.DS_Store
+coverage/
+.artifact-v1.html

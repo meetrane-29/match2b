@@ -1,0 +1,14 @@
+name: Feature request
+description: An idea that would save your firm time.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: What slows you down today?, description: Describe the work, not the solution. }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: What would help? }
+  - type: input
+    id: scale
+    attributes: { label: Rough scale, placeholder: "e.g. 60 clients, ~400 invoices per client per month" }

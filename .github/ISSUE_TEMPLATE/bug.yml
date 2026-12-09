@@ -1,0 +1,21 @@
+name: Bug report
+description: Something matched wrongly, crashed, or looks broken.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste real client data, GSTINs, invoice numbers or amounts here.** Replace them with made-up values that show the same pattern.
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: And what did you expect instead? }
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes: { label: How can we reproduce it?, description: "A few anonymised rows are ideal, e.g. books `INV/0042` vs 2B `42`." }
+  - type: dropdown
+    id: where
+    attributes: { label: Where, options: [Web app (browser only), Web app with server, CLI, Core library, Docker] }
+  - type: input
+    id: version
+    attributes: { label: Version or commit }

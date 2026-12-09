@@ -1,0 +1,22 @@
+{
+  "name": "match2b",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Open-source GSTR-2B reconciliation for Indian CA firms: fuzzy invoice matching, credit-at-risk dashboard and WhatsApp supplier reminders.",
+  "type": "module",
+  "workspaces": ["packages/*", "server"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test \"packages/**/test/*.test.js\" \"server/test/*.test.js\"",
+    "start": "node server/src/server.js",
+    "dev": "node --watch server/src/server.js",
+    "cli": "node packages/cli/bin/match2b.js",
+    "build:web": "node scripts/build-web.mjs",
+    "examples": "node scripts/make-examples.mjs"
+  },
+  "author": "Meet Rane (https://github.com/meetrane-29)",
+  "license": "AGPL-3.0-only",
+  "repository": { "type": "git", "url": "git+https://github.com/meetrane-29/match2b.git" },
+  "homepage": "https://meetrane-29.github.io/match2b/",
+  "keywords": ["gst", "gstr-2b", "gst-reconciliation", "india", "input-tax-credit", "itc", "chartered-accountant", "ca-firm", "whatsapp", "fintech", "msme"]
+}

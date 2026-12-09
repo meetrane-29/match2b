@@ -1,0 +1,12 @@
+services:
+  match2b:
+    build: .
+    ports: ["8080:8080"]
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+    volumes: ["match2b-data:/data"]
+    restart: unless-stopped
+volumes:
+  match2b-data:

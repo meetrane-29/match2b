@@ -1,0 +1,21 @@
+{
+  "name": "@match2b/core",
+  "version": "0.2.0",
+  "description": "GSTR-2B reconciliation engine for India: fuzzy invoice matching per supplier GSTIN, tax tolerance, portal file parsers and supplier reminders. Zero dependencies.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" }
+  },
+  "files": ["src"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test \"test/*.test.js\"" },
+  "keywords": ["gst", "gstr-2b", "reconciliation", "india", "itc", "input-tax-credit", "chartered-accountant", "gstin", "invoice-matching"],
+  "author": "Meet Rane (https://github.com/meetrane-29)",
+  "license": "AGPL-3.0-only",
+  "repository": { "type": "git", "url": "git+https://github.com/meetrane-29/match2b.git", "directory": "packages/core" },
+  "homepage": "https://github.com/meetrane-29/match2b#readme",
+  "bugs": "https://github.com/meetrane-29/match2b/issues"
+}

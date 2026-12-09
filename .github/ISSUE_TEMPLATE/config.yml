@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security issue
+    url: https://github.com/meetrane-29/match2b/security/advisories/new
+    about: Report vulnerabilities privately, not in public issues.
+  - name: Questions and ideas
+    url: https://github.com/meetrane-29/match2b/discussions
+    about: Ask how to use Match2B or share how your firm reconciles.

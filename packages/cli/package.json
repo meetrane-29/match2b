@@ -1,0 +1,15 @@
+{
+  "name": "match2b",
+  "version": "0.2.0",
+  "description": "Reconcile a purchase register against GSTR-2B from the terminal. Fuzzy invoice matching, CSV report, supplier reminders.",
+  "type": "module",
+  "bin": { "match2b": "./bin/match2b.js" },
+  "files": ["bin"],
+  "engines": { "node": ">=20" },
+  "dependencies": { "@match2b/core": "0.2.0" },
+  "scripts": { "test": "node --test \"test/*.test.js\"" },
+  "keywords": ["gst", "gstr-2b", "reconciliation", "cli", "india", "itc"],
+  "author": "Meet Rane (https://github.com/meetrane-29)",
+  "license": "AGPL-3.0-only",
+  "repository": { "type": "git", "url": "git+https://github.com/meetrane-29/match2b.git", "directory": "packages/cli" }
+}

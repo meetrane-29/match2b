@@ -1,0 +1,21 @@
+name: Invoice number pattern
+description: Teach the matcher a supplier numbering habit it misses (or wrongly matches).
+labels: [matching]
+body:
+  - type: markdown
+    attributes:
+      value: "Invoice formats are what make Match2B better for everyone. Use **anonymised** examples that keep the shape: `ABC/0042/26-27` → `XYZ/0042/26-27` is fine."
+  - type: textarea
+    id: pairs
+    attributes:
+      label: "Books ↔ 2B pairs"
+      description: One pair per line, and say whether they should match.
+      placeholder: |
+        42  ↔  INV/0042        should match
+        118 ↔  BS/118/26-27    should match
+        12  ↔  12A             should NOT match
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Anything else about this supplier's numbering? }

@@ -1,0 +1,31 @@
+{
+  "chksum": "fictional-sample",
+  "data": {
+    "gstin": "24AAKCS4410P1ZX",
+    "rtnprd": "112026",
+    "version": "sample",
+    "gendt": "14-12-2026",
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "24AAFCB4821K1ZE",
+          "trdnm": "BALAJI STEEL TRADERS",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            { "inum": "INV/0042", "typ": "R", "dt": "04-11-2026", "val": 11800, "pos": "24", "rev": "N", "itcavl": "Y", "rsn": "", "diffprcnt": 1, "srctyp": "", "irn": "", "irngendate": "", "items": [], "txval": 10000, "igst": 0, "cgst": 900, "sgst": 900, "cess": 0 },
+            { "inum": "INV/0043", "typ": "R", "dt": "06-11-2026", "val": 2360, "pos": "24", "rev": "N", "itcavl": "Y", "txval": 2000, "igst": 0, "cgst": 180, "sgst": 180, "cess": 0 }
+          ]
+        },
+        {
+          "ctin": "27AACCO5561R1ZK",
+          "trdnm": "OM LOGISTICS",
+          "inv": [
+            { "inum": "OL2627/0815", "typ": "R", "dt": "05-11-2026", "val": 5900, "pos": "24", "rev": "N", "itcavl": "Y", "txval": 5000, "igst": 900, "cgst": 0, "sgst": 0, "cess": 0 }
+          ]
+        }
+      ],
+      "b2ba": []
+    }
+  }
+}

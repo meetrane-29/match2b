@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Match2B · GSTR-2B reconciliation</title>
+<meta name="description" content="Open-source GSTR-2B reconciliation for Indian CA firms. Fuzzy invoice matching per supplier GSTIN, credit-at-risk dashboard across clients, and WhatsApp reminders to suppliers. Runs in your browser; files never leave it.">
+<meta property="og:title" content="Match2B: find the ITC your clients are about to lose">
+<meta property="og:description" content="Open-source GSTR-2B reconciliation for CA firms. INV/0042 matches 42. Free, runs in your browser.">
+<meta property="og:image" content="docs/assets/social-preview.png">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<header class="band top">
+ <div class="brand"><b>Match<i>2</i>B</b><span>GSTR-2B reconciliation for CA firms</span></div>
+ <nav class="tabs" aria-label="Views">
+  <button class="tab on" data-act="tab" data-id="clients" data-v="clients">Clients</button>
+  <button class="tab" data-act="tab" data-id="rem" data-v="rem">Reminders<em id="remN">0</em></button>
+  <button class="tab" data-act="tab" data-id="up" data-v="up">Upload files</button>
+  <button class="tab" data-act="tab" data-id="set" data-v="set">Settings</button>
+ </nav>
+</header>
+
+<main>
+<section id="v-clients">
+ <div class="band hero"><h1 id="h1">Loading…</h1>
+  <p class="mut">Clients sorted by input tax credit at risk. Open one to confirm fuzzy matches and queue supplier reminders.</p>
+  <div id="hero" class="stats"></div>
+  <p class="note" id="sampleNote">Sample data: five fictional clients and their suppliers, return period November 2026. Upload your own files, or hide the samples in Settings.</p></div>
+ <div class="band"><table id="ctab" class="stack"></table><p id="cEmpty" class="empty" hidden>No clients yet. Upload a purchase register and GSTR-2B to start.</p></div>
+</section>
+
+<section id="v-client" class="band" hidden>
+ <div id="chead"></div>
+ <div class="bar2"><div id="chips" class="chips"></div><input id="q" type="search" placeholder="Search supplier, GSTIN or invoice" aria-label="Search"></div>
+ <div class="acts" id="cacts"></div>
+ <table id="rtab" class="stack"></table>
+</section>
+
+<section id="v-rem" class="band" hidden>
+ <div class="rh"><div><h2>Supplier reminder queue</h2><p class="mut">One message per supplier per client, listing every invoice missing from GSTR-2B or short on tax. Add the supplier's mobile number to open WhatsApp straight to their chat, or leave it blank and pick the contact inside WhatsApp.</p></div>
+ <label class="fl"><span>Signed as</span><input id="firm"></label></div>
+ <div class="acts"><button class="b" data-act="copyall">Copy all unsent messages</button><span id="waMode" class="mut"></span></div>
+ <div id="rlist"></div>
+</section>
+
+<section id="v-up" class="band" hidden>
+ <h2>Reconcile your own client</h2>
+ <p class="mut lead">Upload the purchase register and GSTR-2B as Excel (.xlsx, .xls), CSV or the portal's GSTR-2B JSON. The GSTR-2B Excel downloaded from the GST portal works as it is: Match2B reads its B2B sheet and adds IGST, CGST, SGST and cess. Files are read inside this browser and are not uploaded anywhere.</p>
+ <div class="upg">
+  <form id="upf" class="upf">
+   <label class="fl"><span>Client name</span><input id="uN" placeholder="Shah Traders" required></label>
+   <label class="fl"><span>Client GSTIN (optional)</span><input id="uG" maxlength="15" autocomplete="off"></label>
+   <label class="fl"><span>Return period</span><input id="uP" placeholder="November 2026"></label>
+   <label class="fl file"><span>Purchase register (books)</span><input type="file" id="fB" accept=".csv,.txt,.xlsx,.xls,.json"></label>
+   <label class="fl file"><span>GSTR-2B</span><input type="file" id="fT" accept=".csv,.txt,.xlsx,.xls,.json"></label>
+   <div class="acts"><button class="b ok">Reconcile</button><button class="b" type="button" data-act="trydemo">Try with example files</button></div>
+   <p id="upMsg" class="mut" aria-live="polite"></p>
+  </form>
+  <div class="help"><h3>Columns Match2B looks for</h3>
+   <p class="mut">It finds the header row containing “GSTIN”, then picks columns by name. Two-row headers, like the portal's, are joined.</p>
+   <table><tbody>
+    <tr><td><b>GSTIN</b></td><td>GSTIN, GSTIN of supplier, Party GSTIN/UIN, ctin</td></tr>
+    <tr><td><b>Supplier</b></td><td>Trade/Legal name, Supplier, Party name, Particulars</td></tr>
+    <tr><td><b>Invoice</b></td><td>invoice_no, Invoice number, Supplier Invoice No., Bill no</td></tr>
+    <tr><td><b>Date</b></td><td>Invoice date, Date (dd-mm-yyyy, 4-Nov-2026, Excel dates)</td></tr>
+    <tr><td><b>Tax</b></td><td>tax, Total tax; or IGST + CGST + SGST + cess</td></tr>
+   </tbody></table>
+   <p class="mut">Format not recognised? <a href="https://github.com/meetrane-29/match2b/issues/new?template=file-format.yml">Tell us the column names</a> and we'll add it.</p>
+  </div>
+ </div>
+</section>
+
+<section id="v-set" class="band" hidden>
+ <h2>Settings</h2>
+ <form id="setf" class="upf narrow">
+  <label class="fl"><span>Your firm's name, used to sign reminders</span><input id="sFirm"></label>
+  <label class="fl"><span>Tax tolerance in rupees: differences up to this count as matched</span><input id="sTol" type="number" min="0" step="0.5" inputmode="decimal"></label>
+  <label class="fl"><span>Date window in days for same-tax matches</span><input id="sWin" type="number" min="0" step="1" inputmode="numeric"></label>
+  <label class="chk"><input type="checkbox" id="sSamples"> Show the five sample clients</label>
+  <div id="srvBox" hidden>
+   <h3>Server</h3>
+   <p class="mut" id="srvInfo"></p>
+   <label class="fl"><span>API key (if the server asks for one)</span><input id="sKey" type="password" autocomplete="off"></label>
+  </div>
+  <div class="acts"><button class="b ok">Save settings</button><button class="b danger" type="button" data-act="wipe">Delete all saved data</button></div>
+  <p class="mut">Everything is stored in this browser only: your uploaded clients, decisions and supplier numbers.</p>
+ </form>
+</section>
+</main>
+
+<footer class="band"><span><b>Match2B</b> is open source under AGPL-3.0.</span> <a href="https://github.com/meetrane-29/match2b">Source on GitHub</a> · <a href="https://github.com/meetrane-29/match2b/blob/main/docs/FAQ.md">FAQ</a> · <a href="https://github.com/meetrane-29/match2b/issues">Report a problem</a> <span id="mode" class="mut"></span></footer>
+<div id="toast" role="status" hidden></div>
+<div id="modal" hidden><div id="mb" role="dialog" aria-modal="true"></div></div>
+<noscript><p class="band">Match2B needs JavaScript to read your files in the browser.</p></noscript>
+<script type="module" src="app.js"></script>
+</body></html>
